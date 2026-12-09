@@ -1,6 +1,10 @@
 -- Visitor Pass Management System - table definitions
--- The database already exists; select it before running this file.
 -- Safe to re-run: tables use IF NOT EXISTS and default users use ON DUPLICATE KEY.
+
+CREATE DATABASE IF NOT EXISTS visitor_pass_db
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+USE visitor_pass_db;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,

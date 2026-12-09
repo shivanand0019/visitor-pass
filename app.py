@@ -7,6 +7,7 @@ import os
 from urllib.parse import quote_plus
 
 from flask import Flask
+from dotenv import load_dotenv
 
 from models import db
 from controllers.main_controller import main_bp
@@ -17,20 +18,16 @@ from controllers.officer_controller import officer_bp
 from controllers.visitor_controller import visitor_bp
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Individual MySQL settings
-MYSQL_HOST = "localhost"
-MYSQL_PORT = "3306"
-MYSQL_USER = "root"
-MYSQL_PASSWORD = "Gubbi@3022"
-MYSQL_DB = "visitor_pass_db"
-
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 def build_database_uri():
     """Build the SQLAlchemy URI, URL-encoding the user and password."""
-    user = quote_plus(MYSQL_USER)
-    password = quote_plus(MYSQL_PASSWORD)
-    return f"mysql+pymysql://{user}:{password}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}"
+    user = quote_plus(os.environ.get("MYSQL_USER") or "root")
+    password = quote_plus(os.environ.get("MYSQL_PASSWORD", ""))
+    host = os.environ.get("MYSQL_HOST", "localhost")
+    port = os.environ.get("MYSQL_PORT", "3306")
+    database = os.environ.get("MYSQL_DB", "visitor_pass_db")
+    return f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
 
 
 app = Flask(
