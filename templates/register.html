@@ -1,0 +1,45 @@
+{% from "_macros.html" import id_card_icon, render_messages %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Visitor Pass</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+  <main class="register-wrapper">
+    <div class="register-card">
+      <div class="brand-icon">{{ id_card_icon(56) }}</div>
+      <h1>Visitor Registration</h1>
+      <p class="subtitle">Create your account to request a visitor pass</p>
+
+      {{ render_messages() }}
+
+      <form id="register-form" method="POST" action="{{ url_for('auth.register') }}" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" value="{{ form.name }}" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" value="{{ form.email }}" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password">
+        </div>
+        <div class="form-group">
+          <label for="mobile_number">Mobile Number</label>
+          <input type="tel" id="mobile_number" name="mobile_number" value="{{ form.mobile_number }}" placeholder="Enter your mobile number">
+        </div>
+        <button type="submit" id="register-btn" class="btn-register">Register</button>
+      </form>
+
+      <p class="footer-text">Already have an account?
+        <a id="login-link" href="{{ url_for('auth.login') }}">Login here</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

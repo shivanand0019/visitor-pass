@@ -1,0 +1,59 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import icon, render_messages %}
+{% set active_page = 'requests' %}
+
+{% block title %}Requests{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/officer_workflow.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="workflow-page" id="officer-requests-page">
+  <header class="page-header">
+    <h1 id="officer-requests-title">Requests</h1>
+    <p id="officer-requests-subtitle">Approve or reject visitor pass requests</p>
+  </header>
+
+  {{ render_messages('officer-requests-messages') }}
+
+  <section class="table-card">
+    <div class="table-scroll">
+      <table class="workflow-table" id="officer-requests-table">
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Visitor</th>
+            <th>Pass</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in requests %}
+          <tr id="request-row-{{ req.id }}">
+            <td>{{ req.request_code }}</td>
+            <td>{{ req.visitor_name }}</td>
+            <td>{{ req.pass_number }}</td>
+            <td>{{ req.request_date_display }}</td>
+            <td><span class="status-badge status-{{ req.status_class }}">{{ req.status_label }}</span></td>
+            <td class="actions-cell">
+              <form method="POST" action="{{ url_for('officer.approve_request', request_id=req.id) }}">
+                <button type="submit" id="approve-request-{{ req.id }}-btn" class="approve-btn">{{ icon('check', 16) }}<span>Approve</span></button>
+              </form>
+              <form method="POST" action="{{ url_for('officer.reject_request', request_id=req.id) }}">
+                <button type="submit" id="reject-request-{{ req.id }}-btn" class="reject-btn">{{ icon('x', 16) }}<span>Reject</span></button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr id="officer-requests-empty-row">
+            <td colspan="6" class="empty-cell">No pass requests to review.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

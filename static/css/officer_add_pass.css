@@ -1,0 +1,68 @@
+.add-pass-page { max-width: 560px; }
+
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 6px 22px rgba(123, 30, 58, 0.06);
+}
+
+.form-card h2 { margin: 0 0 20px; font-size: 1.15rem; color: #7b1e3a; }
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 7px;
+  font-size: 0.92rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #f2d3db;
+  border-radius: 10px;
+  background: #fdeef2;
+  font-size: 0.95rem;
+  color: #2d1b22;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #7b1e3a;
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.14);
+}
+
+.form-actions { display: flex; gap: 12px; margin-top: 8px; }
+
+.btn-submit {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 10px;
+  background: #7b1e3a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-submit:hover { background: #5e152c; }
+
+.btn-cancel {
+  padding: 10px 24px;
+  border: 1.5px solid #7b1e3a;
+  border-radius: 10px;
+  background: #fbe3e8;
+  color: #7b1e3a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.btn-cancel:hover { background: #f7d0da; }
+
+.message.error   { background: #fde8e8; color: #a12828; border: 1px solid #f6c7c7; }
+.message.success { background: #e9f7ee; color: #1f6b3a; border: 1px solid #c3e8cf; }

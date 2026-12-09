@@ -1,0 +1,188 @@
+.officer-passes-page { max-width: 1200px; }
+
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.btn-add-pass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: #7b1e3a;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s;
+}
+
+.btn-add-pass:hover { background: #5e152c; }
+
+.message.success { background: #e9f7ee; color: #1f6b3a; border: 1px solid #c3e8cf; }
+.message.error   { background: #fde8e8; color: #a12828; border: 1px solid #f6c7c7; }
+
+/* ---------- Table card + filters ---------- */
+.passes-table-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 22px rgba(123, 30, 58, 0.06);
+}
+
+.passes-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 180px 200px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-field { position: relative; }
+
+.search-field .icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a6670;
+  pointer-events: none;
+}
+
+.passes-filters input,
+.passes-filters select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #f2d3db;
+  border-radius: 10px;
+  background: #fdeef2;
+  font-size: 0.92rem;
+  color: #2d1b22;
+}
+
+.search-field input { padding-left: 36px; }
+
+.passes-filters input:focus,
+.passes-filters select:focus {
+  outline: none;
+  border-color: #7b1e3a;
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.14);
+}
+
+.passes-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+
+.passes-table th {
+  text-align: left;
+  background: #fbe3e8;
+  color: #7b1e3a;
+  padding: 12px 14px;
+}
+
+.passes-table td { padding: 12px 14px; border-bottom: 1px solid #f7e6ea; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-active    { background: #7b1e3a; color: #fff; }
+.status-inactive  { background: #fbe3e8; color: #7b1e3a; }
+.status-available { background: #e9f7ee; color: #1f6b3a; }
+
+/* ---------- Row actions ---------- */
+.actions-cell { display: flex; gap: 8px; }
+
+.btn-action {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #7b1e3a;
+  border-radius: 8px;
+  background: #fff;
+  color: #7b1e3a;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+
+.btn-action:hover { background: #7b1e3a; color: #fff; }
+
+.btn-edit { border-color: #7b1e3a; }
+.btn-delete { border-color: #7b1e3a; }
+.btn-delete:hover { background: #b42318; border-color: #b42318; color: #fff; }
+
+.btn-action-disabled,
+.btn-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- Delete modal ---------- */
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 27, 34, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.delete-modal-overlay.is-hidden,
+.is-hidden { display: none; }
+
+.delete-modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal h2 { margin: 0 0 10px; color: #7b1e3a; font-size: 1.25rem; }
+
+.delete-modal p { margin: 0 0 22px; color: #4a3a41; line-height: 1.5; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.btn-modal-cancel {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #7b1e3a;
+  background: #fbe3e8;
+  color: #7b1e3a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-modal-delete {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #b42318;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-modal-delete:hover { background: #8f1c13; }
+
+@media (max-width: 900px) {
+  .passes-filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+  .passes-filters { grid-template-columns: 1fr; }
+}

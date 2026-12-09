@@ -1,0 +1,41 @@
+.workflow-page { max-width: 1200px; }
+
+.workflow-table { width: 100%; border-collapse: collapse; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-pending      { background: #fff1c2; color: #8a6100; }
+.status-under-review { background: #e6eefc; color: #2f4f8f; }
+.status-approved     { background: #fbe3e8; color: #7b1e3a; }
+
+.actions-cell { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.actions-cell form { margin: 0; }
+
+.approve-btn,
+.reject-btn,
+.issue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid #7b1e3a;
+  border-radius: 8px;
+  background: #fff;
+  color: #7b1e3a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.approve-btn:hover,
+.issue-btn:hover { background: #7b1e3a; color: #fff; }
+
+.reject-btn:hover { background: #fde2e2; border-color: #b42318; color: #b42318; }

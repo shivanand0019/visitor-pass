@@ -1,0 +1,78 @@
+{% extends "visitor_base.html" %}
+{% from "_macros.html" import id_card_icon, icon, render_messages %}
+{% set active_page = 'dashboard' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/visitor_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="visitor-dashboard" id="visitor-dashboard-page">
+  <header class="page-header">
+    <h1 id="visitor-dashboard-title">Dashboard</h1>
+    <p id="visitor-dashboard-subtitle">Your visitor pass overview</p>
+  </header>
+
+  {{ render_messages() }}
+
+  <section class="stats-grid" id="visitor-stats-grid">
+    <article class="stat-card" id="stat-total-requests">
+      <div class="stat-icon">{{ icon('document', 24) }}</div>
+      <div class="stat-body">
+        <span class="stat-value" id="total-requests-value">{{ stats.total_requests }}</span>
+        <span class="stat-label">Total Requests</span>
+      </div>
+    </article>
+    <article class="stat-card" id="stat-approved-requests">
+      <div class="stat-icon">{{ icon('check', 24) }}</div>
+      <div class="stat-body">
+        <span class="stat-value" id="approved-requests-value">{{ stats.approved_requests }}</span>
+        <span class="stat-label">Approved Requests</span>
+      </div>
+    </article>
+    <article class="stat-card" id="stat-completed-requests">
+      <div class="stat-icon">{{ id_card_icon(26, 'stat-id-card') }}</div>
+      <div class="stat-body">
+        <span class="stat-value" id="completed-requests-value">{{ stats.completed_requests }}</span>
+        <span class="stat-label">Completed Requests</span>
+      </div>
+    </article>
+    <article class="stat-card" id="stat-active-requests">
+      <div class="stat-icon">{{ icon('clock', 24) }}</div>
+      <div class="stat-body">
+        <span class="stat-value" id="active-requests-value">{{ stats.active_requests }}</span>
+        <span class="stat-label">Active Requests</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="table-panel" id="current-pass-request-status">
+    <h2 id="current-pass-request-status-title">Current Pass Request Status</h2>
+    <div class="table-scroll">
+      <table class="current-requests-table" id="current-pass-request-status-table">
+        <thead>
+          <tr>
+            <th>Pass Number</th>
+            <th>Request Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in current_requests %}
+          <tr id="current-request-{{ req.id }}">
+            <td>{{ req.pass_number }}</td>
+            <td>{{ req.request_date_display }}</td>
+            <td><span class="status-badge status-{{ req.status_class }}">{{ req.status_label }}</span></td>
+          </tr>
+          {% else %}
+          <tr id="current-requests-empty-row">
+            <td colspan="3" class="empty-cell">No current pass requests</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

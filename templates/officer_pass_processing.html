@@ -1,0 +1,56 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import icon, render_messages %}
+{% set active_page = 'pass-processing' %}
+
+{% block title %}Pass Processing{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/officer_workflow.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="workflow-page" id="officer-pass-processing-page">
+  <header class="page-header">
+    <h1 id="officer-pass-processing-title">Pass Processing</h1>
+    <p id="officer-pass-processing-subtitle">Issue approved visitor passes.</p>
+  </header>
+
+  {{ render_messages('officer-pass-processing-messages') }}
+
+  <section class="table-card">
+    <div class="table-scroll">
+      <table class="workflow-table" id="officer-pass-processing-table">
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Visitor</th>
+            <th>Pass</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in requests %}
+          <tr id="processing-row-{{ req.id }}">
+            <td>{{ req.request_code }}</td>
+            <td>{{ req.visitor_name }}</td>
+            <td>{{ req.pass_number }}</td>
+            <td>{{ req.request_date_display }}</td>
+            <td><span class="status-badge status-{{ req.status_class }}">{{ req.status_label }}</span></td>
+            <td class="actions-cell">
+              <form method="POST" action="{{ url_for('officer.issue_pass', request_id=req.id) }}">
+                <button type="submit" id="issue-pass-{{ req.id }}-btn" class="issue-btn">{{ icon('card', 16) }}<span>Issue Pass</span></button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr id="officer-pass-processing-empty-row">
+            <td colspan="6" class="empty-cell">No approved pass requests to issue.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

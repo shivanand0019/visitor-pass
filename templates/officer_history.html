@@ -1,0 +1,62 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import render_messages %}
+{% set active_page = 'history' %}
+
+{% block title %}History{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="history-page" id="officer-history-page">
+  <header class="page-header">
+    <h1 id="officer-history-title">History</h1>
+    <p id="officer-history-subtitle">View approved and rejected visitor pass requests</p>
+  </header>
+
+  {{ render_messages() }}
+
+  <section class="table-card">
+    <form id="officer-history-filter-form" class="history-filters" method="GET" action="{{ url_for('officer.history') }}">
+      <input type="date" id="officer-history-date-filter" name="date" value="{{ date_filter }}" onchange="this.form.submit()" aria-label="Request date">
+      <select id="officer-history-status-filter" name="status" onchange="this.form.submit()" aria-label="Status">
+        {% for option in status_options %}
+        <option value="{{ option }}" {{ 'selected' if option == status_filter }}>{{ option }}</option>
+        {% endfor %}
+      </select>
+      {% if date_filter or status_filter != 'All Status' %}
+      <a class="clear-filters" href="{{ url_for('officer.history') }}">Clear</a>
+      {% endif %}
+    </form>
+
+    <div class="table-scroll">
+      <table class="history-table" id="officer-history-table">
+        <thead>
+          <tr>
+            <th>Pass Number</th>
+            <th>Visitor</th>
+            <th>Request Date</th>
+            <th>Processed Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in records %}
+          <tr id="history-row-{{ row.id }}">
+            <td>{{ row.pass_number }}</td>
+            <td>{{ row.visitor_name }}</td>
+            <td>{{ row.request_date_display }}</td>
+            <td>{{ row.processed_date_display }}</td>
+            <td><span class="status-badge status-{{ row.status_class }}">{{ row.status_label }}</span></td>
+          </tr>
+          {% else %}
+          <tr id="officer-history-empty-row">
+            <td colspan="5" class="empty-cell">No history records found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

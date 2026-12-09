@@ -1,0 +1,49 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import render_messages %}
+{% set active_page = 'passes' %}
+
+{% block title %}Add Pass{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/officer_add_pass.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="add-pass-page" id="add-pass-page">
+  <header class="page-header">
+    <h1 id="add-pass-title">Add Pass</h1>
+    <p id="add-pass-subtitle">Create a new visitor pass record</p>
+  </header>
+
+  {{ render_messages('add-pass-messages', always=True) }}
+
+  <section class="form-card">
+    <h2>Pass Details</h2>
+    <form id="add-pass-form" method="POST" action="{{ url_for('officer.add_pass') }}" novalidate>
+      <div class="form-group">
+        <label for="pass_number">Pass Number</label>
+        <input type="text" id="pass_number" name="pass_number" value="{{ form.pass_number }}" placeholder="e.g. VP-1001">
+      </div>
+      <div class="form-group">
+        <label for="visitor_type">Visitor Type</label>
+        <input type="text" id="visitor_type" name="visitor_type" value="{{ form.visitor_type }}" placeholder="e.g. Guest, Contractor, Vendor">
+      </div>
+      <div class="form-group">
+        <label for="visit_purpose">Visit Purpose</label>
+        <input type="text" id="visit_purpose" name="visit_purpose" value="{{ form.visit_purpose }}" placeholder="e.g. Meeting, Delivery, Interview">
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for option in status_options %}
+          <option value="{{ option }}" {{ 'selected' if option == form.status }}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="add-pass-submit-btn" class="btn-submit">Save</button>
+        <a id="add-pass-cancel-btn" class="btn-cancel" href="{{ url_for('officer.passes') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

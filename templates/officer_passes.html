@@ -1,0 +1,124 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import icon, render_messages %}
+{% set active_page = 'passes' %}
+
+{% block title %}Passes{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/officer_passes.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="officer-passes-page" id="officer-passes-page">
+  <div class="page-header-row">
+    <div>
+      <h1 id="officer-passes-title">Passes</h1>
+      <p id="officer-passes-subtitle">Manage visitor pass records</p>
+    </div>
+    <a id="add-pass-btn" class="btn-add-pass" href="{{ url_for('officer.add_pass') }}">{{ icon('plus', 18) }}<span>Add Pass</span></a>
+  </div>
+
+  {{ render_messages('passes-messages') }}
+
+  <section class="passes-table-card" id="passes-table-section">
+    <form id="passes-filter-form" class="passes-filters" method="GET" action="{{ url_for('officer.passes') }}">
+      <div class="search-field">
+        {{ icon('search', 16) }}
+        <input type="text" id="search-pass-number" name="search_pass_number"
+               value="{{ filters.search_pass_number }}" placeholder="Search by pass number">
+      </div>
+      <div class="search-field">
+        {{ icon('search', 16) }}
+        <input type="text" id="search-visitor-type" name="search_visitor_type"
+               value="{{ filters.search_visitor_type }}" placeholder="Search by visitor type">
+      </div>
+      <select id="status-filter" name="status" onchange="this.form.submit()">
+        {% for option in status_options %}
+        <option value="{{ option }}" {{ 'selected' if option == filters.status }}>{{ option }}</option>
+        {% endfor %}
+      </select>
+      <select id="purpose-filter" name="purpose" onchange="this.form.submit()">
+        {% for option in purpose_options %}
+        <option value="{{ option }}" {{ 'selected' if option == filters.purpose }}>{{ option }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="visually-hidden" tabindex="-1">Search</button>
+    </form>
+
+    <div class="table-scroll">
+      <table class="passes-table" id="passes-table">
+        <thead>
+          <tr>
+            <th>Pass Number</th>
+            <th>Visitor Type</th>
+            <th>Visit Purpose</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in passes %}
+          <tr id="pass-row-{{ p.id }}">
+            <td>{{ p.pass_number }}</td>
+            <td>{{ p.visitor_type }}</td>
+            <td>{{ p.visit_purpose }}</td>
+            <td><span class="status-badge status-{{ p.status_class }}">{{ p.status }}</span></td>
+            <td class="actions-cell">
+              <a id="edit-pass-{{ p.id }}-btn" class="btn-action btn-edit"
+                 href="{{ url_for('officer.edit_pass', pass_id=p.id) }}" title="Edit pass" aria-label="Edit {{ p.pass_number }}">{{ icon('edit', 16) }}</a>
+              <button type="button" id="delete-pass-{{ p.id }}-btn" class="btn-action btn-delete"
+                      data-pass-id="{{ p.id }}" data-pass-number="{{ p.pass_number }}"
+                      data-delete-url="{{ url_for('officer.delete_pass_route', pass_id=p.id) }}"
+                      title="Delete pass" aria-label="Delete {{ p.pass_number }}">{{ icon('trash', 16) }}</button>
+            </td>
+          </tr>
+          {% else %}
+          <tr id="passes-empty-row">
+            <td colspan="5" class="empty-cell">No passes found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="delete-modal-overlay is-hidden" id="delete-pass-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="delete-modal">
+      <h2 id="delete-modal-title">Delete Pass</h2>
+      <p id="delete-modal-message">Are you sure you want to delete pass <strong id="delete-modal-pass-number"></strong>? This cannot be undone.</p>
+      <form id="delete-pass-form" method="POST" action="">
+        <div class="modal-actions">
+          <button type="button" id="delete-modal-cancel-btn" class="btn-modal-cancel">Cancel</button>
+          <button type="submit" id="delete-modal-confirm-btn" class="btn-modal-delete">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var overlay = document.getElementById('delete-pass-modal');
+    var form = document.getElementById('delete-pass-form');
+    var numberEl = document.getElementById('delete-modal-pass-number');
+
+    function openModal(btn) {
+      form.setAttribute('action', btn.getAttribute('data-delete-url'));
+      numberEl.textContent = btn.getAttribute('data-pass-number');
+      overlay.classList.remove('is-hidden');
+    }
+    function closeModal() {
+      overlay.classList.add('is-hidden');
+      form.setAttribute('action', '');
+    }
+
+    document.querySelectorAll('.btn-delete').forEach(function (btn) {
+      btn.addEventListener('click', function () { openModal(btn); });
+    });
+    document.getElementById('delete-modal-cancel-btn').addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  })();
+</script>
+{% endblock %}

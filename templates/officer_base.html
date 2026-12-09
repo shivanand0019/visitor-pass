@@ -1,0 +1,50 @@
+{% from "_macros.html" import id_card_icon, icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Security Officer{% endblock %} - Visitor Pass</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="officer-sidebar">
+      <div class="brand">
+        <span class="brand-icon">{{ id_card_icon(34) }}</span>
+        <span class="brand-name">Visitor Pass</span>
+      </div>
+
+      <nav class="nav-menu" id="officer-nav">
+        <ul>
+          <li><a id="nav-officer-dashboard" href="{{ url_for('dashboard.officer_dashboard') }}"
+                 class="{{ 'active' if active_page == 'dashboard' }}">{{ icon('dashboard') }}<span>Dashboard</span></a></li>
+          <li><a id="nav-officer-passes" href="{{ url_for('officer.passes') }}"
+                 class="{{ 'active' if active_page == 'passes' }}">{{ icon('card') }}<span>Passes</span></a></li>
+          <li><a id="nav-officer-requests" href="{{ url_for('officer.requests_page') }}"
+                 class="{{ 'active' if active_page == 'requests' }}">{{ icon('inbox') }}<span>Requests</span></a></li>
+          <li><a id="nav-officer-pass-processing" href="{{ url_for('officer.pass_processing') }}"
+                 class="{{ 'active' if active_page == 'pass-processing' }}">{{ icon('process') }}<span>Pass Processing</span></a></li>
+          <li><a id="nav-officer-history" href="{{ url_for('officer.history') }}"
+                 class="{{ 'active' if active_page == 'history' }}">{{ icon('history') }}<span>History</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="user-profile">
+        <div class="avatar">{{ (session.get('user_name') or 'S')[:1] | upper }}</div>
+        <div class="user-info">
+          <span class="user-name" id="officer-user-name">{{ session.get('user_name') }}</span>
+          <span class="user-role">Security Officer</span>
+        </div>
+      </div>
+      <a id="officer-logout-link" class="logout-link" href="{{ url_for('auth.logout') }}">{{ icon('logout', 18) }}<span>Logout</span></a>
+    </aside>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

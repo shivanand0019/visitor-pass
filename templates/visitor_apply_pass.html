@@ -1,0 +1,42 @@
+{% extends "visitor_base.html" %}
+{% from "_macros.html" import render_messages %}
+{% set active_page = 'passes' %}
+
+{% block title %}Pass Request{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/visitor_passes.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="visitor-apply-pass-page" id="visitor-apply-pass-page">
+  <header class="page-header">
+    <h1 id="visitor-apply-pass-title">Pass Request</h1>
+    <p id="visitor-apply-pass-subtitle">Select a visitor pass to request</p>
+  </header>
+
+  {{ render_messages('apply-pass-messages', always=True) }}
+
+  <section class="form-card">
+    <form id="apply-pass-form" class="apply-pass-form" method="POST" action="{{ url_for('visitor.apply_pass') }}" novalidate>
+      <div class="form-group">
+        <label for="pass_id">Select Pass</label>
+        <select id="pass_id" name="pass_id">
+          <option value="">-- Select a pass --</option>
+          {% for p in pass_options %}
+          <option value="{{ p.id }}" {{ 'selected' if p.id|string == selected_pass_id|string }}>
+            {{ p.pass_number }} &mdash; {{ p.visitor_type }} ({{ p.visit_purpose }})
+          </option>
+          {% endfor %}
+        </select>
+        {% if not pass_options %}
+        <p class="field-hint">There are no passes available for you to request right now.</p>
+        {% endif %}
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="apply-pass-submit-btn" class="btn-submit">Submit Request</button>
+        <a id="cancel-apply-pass-btn" class="btn-cancel" href="{{ url_for('visitor.passes') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

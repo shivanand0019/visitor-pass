@@ -1,0 +1,46 @@
+{% extends "visitor_base.html" %}
+{% from "_macros.html" import render_messages %}
+{% set active_page = 'applications' %}
+
+{% block title %}My Applications{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/visitor_passes.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="visitor-applications-page" id="visitor-applications-page">
+  <header class="page-header">
+    <h1 id="visitor-applications-title">My Applications</h1>
+    <p id="visitor-applications-subtitle">View your visitor pass requests</p>
+  </header>
+
+  {{ render_messages('visitor-applications-messages') }}
+
+  <section class="table-card">
+    <div class="table-scroll">
+      <table class="visitor-applications-table" id="visitor-applications-table">
+        <thead>
+          <tr>
+            <th>Pass Number</th>
+            <th>Request Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr id="application-row-{{ app.id }}">
+            <td>{{ app.pass_number }}</td>
+            <td>{{ app.request_date_display }}</td>
+            <td><span class="status-badge status-{{ app.status_class }}">{{ app.status_label }}</span></td>
+          </tr>
+          {% else %}
+          <tr id="visitor-applications-empty-row">
+            <td colspan="3" class="empty-cell">No pass requests found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

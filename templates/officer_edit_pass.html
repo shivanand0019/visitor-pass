@@ -1,0 +1,49 @@
+{% extends "officer_base.html" %}
+{% from "_macros.html" import render_messages %}
+{% set active_page = 'passes' %}
+
+{% block title %}Edit Pass{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/officer_edit_pass.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="edit-pass-page" id="edit-pass-page">
+  <header class="page-header">
+    <h1 id="edit-pass-title">Edit Pass</h1>
+    <p id="edit-pass-subtitle">Update visitor pass details</p>
+  </header>
+
+  {{ render_messages('edit-pass-messages', always=True) }}
+
+  <section class="form-card">
+    <h2>Pass Details</h2>
+    <form id="edit-pass-form" method="POST" action="{{ url_for('officer.edit_pass', pass_id=pass_id) }}" novalidate>
+      <div class="form-group">
+        <label for="pass_number">Pass Number</label>
+        <input type="text" id="pass_number" name="pass_number" value="{{ form.pass_number }}">
+      </div>
+      <div class="form-group">
+        <label for="visitor_type">Visitor Type</label>
+        <input type="text" id="visitor_type" name="visitor_type" value="{{ form.visitor_type }}">
+      </div>
+      <div class="form-group">
+        <label for="visit_purpose">Visit Purpose</label>
+        <input type="text" id="visit_purpose" name="visit_purpose" value="{{ form.visit_purpose }}">
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for option in status_options %}
+          <option value="{{ option }}" {{ 'selected' if option == form.status }}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="edit-pass-submit-btn" class="btn-submit">Save</button>
+        <a id="edit-pass-cancel-btn" class="btn-cancel" href="{{ url_for('officer.passes') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

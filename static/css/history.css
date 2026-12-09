@@ -1,0 +1,49 @@
+.history-page { max-width: 1200px; }
+
+.history-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.history-filters input,
+.history-filters select {
+  padding: 10px 12px;
+  border: 1px solid #f2d3db;
+  border-radius: 10px;
+  background: #fdeef2;
+  font-size: 0.92rem;
+  color: #2d1b22;
+  min-width: 180px;
+}
+
+.history-filters input:focus,
+.history-filters select:focus {
+  outline: none;
+  border-color: #7b1e3a;
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.14);
+}
+
+.clear-filters {
+  color: #7b1e3a;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.history-table { width: 100%; border-collapse: collapse; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-pending      { background: #fff1c2; color: #8a6100; }
+.status-under-review { background: #e6eefc; color: #2f4f8f; }
+.status-approved     { background: #fbe3e8; color: #7b1e3a; }
+.status-completed    { background: #ececee; color: #55555c; }
+.status-rejected     { background: #fde2e2; color: #b42318; }

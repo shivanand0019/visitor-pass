@@ -1,0 +1,128 @@
+:root {
+  --maroon: #7b1e3a;
+  --maroon-dark: #5e152c;
+  --page-bg: #fdf1f3;
+  --input-bg: #fdeef2;
+  --input-border: #f2d3db;
+  --text: #2d1b22;
+  --muted: #7a6670;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 40px 36px 32px;
+  box-shadow: 0 12px 36px rgba(123, 30, 58, 0.10);
+  text-align: center;
+}
+
+.brand-icon { color: var(--maroon); margin-bottom: 8px; }
+
+.login-card h1 {
+  margin: 4px 0 6px;
+  font-size: 1.6rem;
+  color: var(--maroon);
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+form { text-align: left; }
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 7px;
+  font-size: 0.92rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.14);
+}
+
+.btn-login {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--maroon);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.btn-login:hover { background: var(--maroon-dark); }
+
+.footer-text {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer-text a {
+  color: var(--maroon);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.messages { margin-bottom: 18px; text-align: left; }
+
+.message {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: #a12828;
+  border: 1px solid #f6c7c7;
+}
+
+.message.success {
+  background: #e9f7ee;
+  color: #1f6b3a;
+  border: 1px solid #c3e8cf;
+}
